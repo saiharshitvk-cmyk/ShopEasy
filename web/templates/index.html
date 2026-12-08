@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEasy</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff8f2;
+            color: #333;
+        }
+
+        header {
+            background: #e87950;
+            color: white;
+            padding: 22px 40px;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero h1 {
+            color: #c45d38;
+            font-size: 38px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 25px 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        .icon {
+            font-size: 45px;
+        }
+
+        .price {
+            color: #e87950;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .stock {
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>🛍️ ShopEasy</header>
+
+<section class="hero">
+    <h1>Welcome to ShopEasy!</h1>
+    <p>Your favourite products, all in one place.</p>
+</section>
+
+<h2 style="text-align:center;">Explore Our Products</h2>
+<p style="text-align:center; color:red;">
+    Products received: {{ products|length }}
+</p>
+
+<section class="products">
+
+    {% for product in products %}
+
+    <div class="card">
+        <div class="icon">{{ product['icon'] }}</div>
+
+        <h3>{{ product['name'] }}</h3>
+
+        <p>{{ product['category'] }}</p>
+
+        <p class="price">₹{{ "%.2f"|format(product['price']) }}</p>
+
+        <p class="stock">
+            {% if product['stock'] > 0 %}
+                In Stock: {{ product['stock'] }}
+            {% else %}
+                Out of Stock
+            {% endif %}
+        </p>
+
+        <p>⭐ {{ product['rating'] }}</p>
+    </div>
+
+    {% endfor %}
+
+</section>
+
+</body>
+</html>
